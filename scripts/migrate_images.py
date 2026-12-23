@@ -14,13 +14,13 @@ ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets" / "images"
 ASSETS.mkdir(parents=True, exist_ok=True)
 PAGES = ["index.html", "about.html", "projects.html", "exhibitions.html", "products.html", "contact.html"]
-IMAGE_RE = re.compile(r'<img\\b[^>]*\\bsrc="(https://static\\.wixstatic\\.com/media/[^"]+)"[^>]*>', re.I)
-SRC_RE = re.compile(r'https://static\\.wixstatic\\.com/media/([^"\\s]+)', re.I)
+IMAGE_RE = re.compile(r'<img\b[^>]*\bsrc="(https://static\.wixstatic\.com/media/[^"]+)"[^>]*>', re.I)
+SRC_RE = re.compile(r'https://static\.wixstatic\.com/media/([^"\s]+)', re.I)
 
 def verify_image(data):
-    if data.startswith(b"\\xff\\xd8\\xff"):
+    if data.startswith(b"\xff\xd8\xff"):
         return ".jpg"
-    if data.startswith(b"\\x89PNG\\r\\n\\x1a\\n"):
+    if data.startswith(b"\x89PNG\r\n\x1a\n"):
         return ".png"
     if data.startswith(b"RIFF") and data[8:12] == b"WEBP":
         return ".webp"
@@ -59,13 +59,13 @@ for filename in PAGES:
             basename = re.sub(r"[^a-zA-Z0-9_-]", "", basename)[:80]
             existing = next((x for x in ASSETS.glob(basename + ".*") if x.suffix.lower() in (".jpg", ".png", ".webp", ".gif")), None)
             if existing is not None:
-                cache[url] = str(existing.relative_to(ROOT)).replace("\\\\", "/")
+                cache[url] = str(existing.relative_to(ROOT)).replace("\\", "/")
             else:
                 data, ext = download(url)
                 if data is not None:
                     output = ASSETS / (basename + ext)
                     output.write_bytes(data)
-                    cache[url] = str(output.relative_to(ROOT)).replace("\\\\", "/")
+                    cache[url] = str(output.relative_to(ROOT)).replace("\\", "/")
                 else:
                     cache[url] = None
         path = cache[url]
