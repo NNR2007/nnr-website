@@ -81,10 +81,11 @@
 .logo-hero .animated-logo{filter:url(#nnr-black);transition:transform 1s cubic-bezier(.22,.7,.25,1)}.logo-hero.is-ready .animated-logo{filter:url(#nnr-dark-red)}.intro-copy h1{color:var(--ink)}@media(prefers-reduced-motion:reduce){.logo-hero .animated-logo{transition:none!important}}
 /* Optical alignment: the SVG artwork sits below its viewport center. */
 @media(min-width:651px){.logo-hero.is-ready .animated-logo{transform:translate(0,-3.2vw)}.logo-hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(24px,4vw,64px)}.intro-copy{justify-self:start}}
+.logo-hero:not(.is-ready){cursor:pointer}.logo-hero.skip-motion .animated-logo,.logo-hero.skip-motion .intro-copy{transition:none!important}.logo-hero.skip-motion .animated-logo{filter:url(#nnr-skip-red)}
 </style>
 </head>
 <body>
-<svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none"><defs><filter id="nnr-black" color-interpolation-filters="sRGB"><feFlood flood-color="#000000" result="ink"/><feComposite in="ink" in2="SourceAlpha" operator="in"/></filter><filter id="nnr-dark-red" color-interpolation-filters="sRGB"><feFlood flood-color="#000000" result="ink"><animate id="nnr-color-fade" attributeName="flood-color" from="#000000" to="#CC5334" dur="0.85s" begin="indefinite" fill="freeze"/></feFlood><feComposite in="ink" in2="SourceAlpha" operator="in"/></filter></defs></svg>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none"><defs><filter id="nnr-skip-red" color-interpolation-filters="sRGB"><feFlood flood-color="#CC5334" result="ink"/><feComposite in="ink" in2="SourceAlpha" operator="in"/></filter><filter id="nnr-black" color-interpolation-filters="sRGB"><feFlood flood-color="#000000" result="ink"/><feComposite in="ink" in2="SourceAlpha" operator="in"/></filter><filter id="nnr-dark-red" color-interpolation-filters="sRGB"><feFlood flood-color="#000000" result="ink"><animate id="nnr-color-fade" attributeName="flood-color" from="#000000" to="#CC5334" dur="0.85s" begin="indefinite" fill="freeze"/></feFlood><feComposite in="ink" in2="SourceAlpha" operator="in"/></filter></defs></svg>
 <div class="site">
   <header class="top">
     <a class="brand" href="./" aria-label="NNR 홈">NNR</a>
@@ -109,6 +110,9 @@
   const hero=document.getElementById('logo-hero'), logo=document.getElementById('animated-logo'), intro=document.getElementById('intro-copy');
   let revealed=false; function reveal(){if(revealed)return;revealed=true;setTimeout(()=>{hero.classList.add('is-ready');document.getElementById('nnr-color-fade').beginElement();intro.setAttribute('aria-hidden','false')},500)}
   window.addEventListener('message',e=>{if(e.origin===location.origin&&e.source===logo.contentWindow&&e.data==='nnr-logo-finished')reveal()});
+  function skipIntro(){if(hero.classList.contains('is-ready'))return;hero.classList.add('skip-motion','is-ready');revealed=true;try{logo.contentDocument?.defaultView?.NNRLogo?.skip()}catch(e){}const fade=document.getElementById('nnr-color-fade');try{fade.beginElement();fade.ownerSVGElement.setCurrentTime(fade.ownerSVGElement.getCurrentTime()+1)}catch(e){}intro.setAttribute('aria-hidden','false')}
+  hero.addEventListener('click',skipIntro);
+  window.addEventListener('message',e=>{if(e.origin===location.origin&&e.source===logo.contentWindow&&e.data==='nnr-logo-skip')skipIntro()});
   function checkLogo(){try{if(logo.contentDocument?.defaultView?.NNRLogoFinished)reveal()}catch(e){}}
   logo.addEventListener('load',checkLogo);checkLogo();
   logo.addEventListener('error',reveal);
