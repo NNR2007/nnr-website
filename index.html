@@ -76,6 +76,7 @@
 .nav a::after{content:"";position:absolute;bottom:3px;left:0;width:0;height:1px;background:currentColor;transition:width .24s}
 .nav a:hover::after{width:100%}
 .mobile-menu>.mobile-link{border-bottom:1px solid var(--rule);font-size:clamp(32px,9vw,48px);font-weight:800;letter-spacing:-.065em;padding:8px 0 15px;text-decoration:none}
+.logo-hero{display:flex;align-items:center;justify-content:center;min-height:0;flex:1;padding:20px 0}.animated-logo{display:block;width:min(720px,90vw);height:auto;aspect-ratio:720/400;border:0;max-height:72svh}@media(max-width:650px){.logo-hero{justify-content:center;align-items:center;padding:0}.animated-logo{width:100%;max-height:65svh}}
 </style>
 </head>
 <body>
@@ -91,35 +92,7 @@
     </nav>
     <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="mobile-menu" aria-expanded="false">MENU +</button>
   </header>
-  <main class="hero">
-    <div class="heading">
-      <p class="eyebrow">ART · IDEAS · POSSIBILITIES</p>
-      <h1>NNR</h1>
-      <p class="subtitle">예술적 상상력을<br>새로운 가능성으로 확장합니다.</p>
-      <p class="subtitle-en">A creative practice across art, ideas and possibilities.</p>
-    </div>
-    <div class="art" id="art" aria-label="붉은 추상 조형물을 표현한 움직이는 그래픽">
-      <svg viewBox="0 0 620 620" role="img" aria-label="겹친 붉은 조형물">
-        <defs>
-          <linearGradient id="front" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff6166"/><stop offset=".46" stop-color="#ea2533"/><stop offset="1" stop-color="#ae121f"/></linearGradient>
-          <linearGradient id="back" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f13b45"/><stop offset="1" stop-color="#8e1120"/></linearGradient>
-          <radialGradient id="orb" cx=".32" cy=".24" r=".8"><stop stop-color="#ff8784"/><stop offset=".45" stop-color="#ed353f"/><stop offset="1" stop-color="#b40f24"/></radialGradient>
-        </defs>
-        <g transform="translate(310 310) rotate(-18)">
-          <rect x="-198" y="-194" width="385" height="385" rx="72" fill="url(#back)"/>
-          <path d="M-177 -72 Q-100 -190 36 -186 Q160 -182 189 -58 L189 112 Q134 180 30 192 L-134 192 Q-195 115 -177 -72Z" fill="url(#front)"/>
-          <ellipse cx="67" cy="-85" rx="117" ry="117" fill="url(#orb)"/>
-          <path d="M-190 116 Q-104 23 -31 55 Q42 84 119 37 Q160 16 191 5 L191 118 Q102 205 -40 193 L-142 189Z" fill="#a91124" opacity=".96"/>
-          <path d="M-177 112 Q-108 38 -45 68 Q10 96 56 73" fill="none" stroke="#ff7375" stroke-width="13" opacity=".45" stroke-linecap="round"/>
-          <circle cx="-82" cy="-57" r="47" fill="#f8f8f5"/>
-          <circle cx="-71" cy="-49" r="16" fill="#151515"/>
-          <circle cx="-66" cy="-56" r="5" fill="#fff"/>
-          <path d="M43 111 Q80 130 116 96" fill="none" stroke="#710c1b" stroke-width="9" stroke-linecap="round" opacity=".65"/>
-        </g>
-      </svg>
-      <span class="art-caption">MOVE YOUR CURSOR · NNR STUDY 01</span>
-    </div>
-  </main>
+  <main class="hero logo-hero"><object class="animated-logo" type="image/svg+xml" data="assets/nnr-logo-animation.svg" aria-label="NeNeRo Contemporary Art Group 로고 애니메이션">NNR</object></main>
   <footer class="bottom">
     <span>© <span id="year">2026</span> NNR ALL RIGHTS RESERVED.</span>
     
@@ -135,11 +108,7 @@
   document.getElementById('mobile-close').addEventListener('click',()=>{closeMenu();toggle.focus()});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
   document.getElementById('year').textContent=new Date().getFullYear();
-  const art=document.getElementById('art');
-  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&window.matchMedia('(pointer:fine)').matches){
-    art.addEventListener('pointermove',e=>{const r=art.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5;const y=(e.clientY-r.top)/r.height-.5;art.style.setProperty('--rx',(x*17)+'deg');art.style.setProperty('--ry',(-y*17)+'deg')});
-    art.addEventListener('pointerleave',()=>{art.style.setProperty('--rx','0deg');art.style.setProperty('--ry','0deg')});
-  }
+
 })();
 </script>
 </body>
