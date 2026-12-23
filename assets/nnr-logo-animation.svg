@@ -150,7 +150,9 @@
   }
   function notifyDone(){window.NNRLogoFinished=true;if(window.parent!==window)window.parent.postMessage('nnr-logo-finished',window.location.origin);}
   function play(){window.NNRLogoFinished=false;cancelAnimationFrame(raf);start=null;render(0);raf=requestAnimationFrame(tick)}
-  window.NNRLogo={play:play,render:render,setStepped:function(v){stepped=!!v}};
+  function skip(){cancelAnimationFrame(raf);render(END);notifyDone();}
+  document.addEventListener('click',function(){if(!window.NNRLogoFinished){if(window.parent!==window)window.parent.postMessage('nnr-logo-skip',window.location.origin);skip();}});
+  window.NNRLogo={skip:skip,play:play,render:render,setStepped:function(v){stepped=!!v}};
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){render(END);notifyDone();} else play();
 })();
 ]]></script>
