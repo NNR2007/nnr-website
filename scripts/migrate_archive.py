@@ -24,8 +24,15 @@ def migrate(kind,listing,var):
  path=Path(kind+'-detail.html'); src=path.read_text()
  items=json.loads(re.search(r'const '+var+r'=(\[.*?\]);',src).group(1))
  out=root/(kind+'.json'); records=json.loads(out.read_text()) if out.exists() else {}
- listing_soup=soup(BASE+listing)
  links=set()
+ if kind=='project':
+  from urllib.parse import quote
+  for it in items:
+   title=html.unescape(it['title']).lower().replace(' ','-')
+   links.add(BASE+listing+'/'+quote(title,safe='-_'))
+  links.add(BASE+'/jobs/'+quote('원_더랜드-큐브-2기',safe='-_'))
+ try:listing_soup=soup(BASE+listing)
+ except Exception:listing_soup=BeautifulSoup('', 'html.parser')
  for a in listing_soup.select('a[href]'):
   u=urljoin(BASE,a['href']); q=urlparse(u)
   if q.netloc.endswith('neneroart.com') and q.path.startswith(listing+'/'):links.add(u.split('?')[0])
@@ -41,10 +48,14 @@ def migrate(kind,listing,var):
  except Exception:pass
  for u in sorted(links):
   try:
-   doc=soup(u); main=doc.select_one('main, #PAGES_CONTAINER, [data-testid="sitePages"]')
+   doc=soup(u); main=doc.select_one('main, #PAGES_CONTAINER, [data-testid="sitePages"]') or doc.body
    if not main:continue
    heads=[h.get_text(' ',strip=True) for h in main.select('h1,h2,h3')]
    matches=[it for it in items if any(norm(it['title'])==norm(h) or (len(norm(it['title']))>8 and norm(it['title']) in norm(h)) for h in heads)]
+   if not matches:
+    from urllib.parse import unquote
+    slug=norm(unquote(urlparse(u).path.split('/')[-1]))
+    matches=[it for it in items if norm(it['title'])==slug]
    if not matches:continue
    it=matches[0]; key=str(it['id'])
    blocks=[]; seen=set()
