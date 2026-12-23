@@ -27,11 +27,15 @@ jobs:
           persist-credentials: true
       - name: Download and store former-site images locally
         run: python3 scripts/migrate_images.py
+      - name: Import original detail archive
+        run: |
+          python3 -m pip install requests beautifulsoup4
+          python3 scripts/migrate_archive.py
       - name: Persist local images and updated HTML
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/images index.html about.html projects.html exhibitions.html products.html contact.html
+          git add assets/archive assets/images index.html about.html projects.html exhibitions.html products.html contact.html
           if ! git diff --cached --quiet; then
             git commit -m "Migrate website images into GitHub assets"
             git push origin HEAD:main
