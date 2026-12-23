@@ -32,6 +32,7 @@ jobs:
           python3 -m pip install requests beautifulsoup4
           python3 scripts/download_project_cms.py
           python3 scripts/download_exhibition_cms.py
+          python3 scripts/download_product_cms.py
       - name: Persist local images and updated HTML
         run: |
           git config user.name "github-actions[bot]"
