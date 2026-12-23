@@ -146,11 +146,12 @@
     var f=(ts-start)/1000*FPS;
     if(stepped) f=Math.floor(f/2)*2;
     render(Math.min(f,END));
-    if(f<END) raf=requestAnimationFrame(tick);
+    if(f<END) raf=requestAnimationFrame(tick); else notifyDone();
   }
-  function play(){cancelAnimationFrame(raf);start=null;render(0);raf=requestAnimationFrame(tick)}
+  function notifyDone(){window.NNRLogoFinished=true;if(window.parent!==window)window.parent.postMessage('nnr-logo-finished',window.location.origin);}
+  function play(){window.NNRLogoFinished=false;cancelAnimationFrame(raf);start=null;render(0);raf=requestAnimationFrame(tick)}
   window.NNRLogo={play:play,render:render,setStepped:function(v){stepped=!!v}};
-  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) render(END); else play();
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){render(END);notifyDone();} else play();
 })();
 ]]></script>
 </svg>
